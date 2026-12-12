@@ -1,0 +1,130 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample rows standing in for Weight_loss.xlsx */
+5          data WL0;
+6          	input pid gender $ walk_steps weight0 weight1 weight2;
+7          	datalines;
+16         ;
+17         run;
+
+NOTE: The data set WORK.WL0 has 8 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         /* Proc means */
+20         proc sort data = WL0;
+21         by gender;
+22         run;
+NOTE: There were 8 observations read from the data set WORK.WL0.
+NOTE: The data set WORK.WL0 has 8 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         proc means data = WL0 MAXDEC=1;
+25         by gender;
+26         var weight0 - weight2 walk_steps;
+27         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28
+29         /* Clean data : chang value '9999' to missing */
+30         /* create weight difference variables */
+31         data WL1 (drop=i);
+32         set WL0;
+33            ARRAY sc (3) weight0 - weight2;
+34            DO i = 1 TO 3;
+35               IF sc(i) = 9999 THEN sc(i) =.;
+36            END;
+37         wd1 = weight0 - weight1;
+38         wd2 = weight0 - weight2;
+39         wd3 = weight1 - weight2;
+40
+41         run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 37:15   1 at 38:15   2 at 39:15
+
+NOTE: There were 8 observations read from the data set WORK.WL0.
+NOTE: The data set WORK.WL1 has 8 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42
+43         /* Create group for walk_steps and wd2 in a new dataset*/
+44         data WL2;
+45         	set WL1;
+46
+47         	IF walk_steps >= 10000 THEN
+48         		DO;
+49         			ws_group='greater than 100000';
+50         		end;
+51         	Else If walk_steps >=5000 and walk_steps <=10000 then
+52         		do;
+53         			ws_group='5000-100000';
+54         		END;
+55         	else
+56         		do;
+57         			ws_group='less than 5000';
+58         		END;
+59
+60         		IF wd2 >= 5 THEN
+61         		DO;
+62         			wd2_group='losing > 5 lb';
+63         		end;
+64         	Else If wd2 <= 5 then
+65         		do;
+66         			wd2_group='losing <= 5 lb';
+67         		END;
+68         	else
+69         		do;
+70         			wd2_group='not losing weight';
+71         		END;
+72
+73         run;
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 64:14
+
+NOTE: There were 8 observations read from the data set WORK.WL1.
+NOTE: The data set WORK.WL2 has 8 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+74
+75         /* Cross-tab for walk steps groups and weight loss groups*/
+76         proc sort data = WL2;
+77         by wd2_group;
+78         run;
+NOTE: There were 8 observations read from the data set WORK.WL2.
+NOTE: The data set WORK.WL2 has 8 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79
+80         proc freq data = WL2;
+81         table ws_group;
+82         by wd2_group;
+83         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

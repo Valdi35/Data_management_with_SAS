@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_weight_loss_transpose",
+  "source_file": "Program.sas",
+  "source_blob_sha": "48bcef0f96270138abce98710cb384dd1d6be062",
+  "source_commit": "d3dd6155a9c31235671f96a3aa64d0a0dda3c3a5",
+  "notes": "9999-to-missing array loop and PROC TRANSPOSE from Program.sas on 6 inline rows replacing Weight_loss.xlsx"
+}

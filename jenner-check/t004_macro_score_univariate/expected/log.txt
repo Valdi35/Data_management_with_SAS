@@ -1,0 +1,66 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample rows standing in for allscore.xlsx */
+5          data allscore0;
+6          	input stuid read math science write;
+7          	datalines;
+16         ;
+17         run;
+
+NOTE: The data set WORK.ALLSCORE0 has 8 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         /* Replace score vars names using macro */
+20         %let score1 = read;
+21         %let score2 = math;
+22         %let score3 = science;
+23         %let score4 = write;
+24
+25         proc print data = allscore0;
+26         var &score1;
+27         run;
+
+NOTE: There were 8 observations read from the data set WORK.ALLSCORE0.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28
+29         /*macro for univariate */
+30         %macro score_univariate(score_var= );
+31         	proc univariate data = allscore0;
+32         	var &score_var;
+33         	run;
+34         %mend score_univariate;
+35
+36         %score_univariate(score_var= &score1)
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37         %score_univariate(score_var= &score2)
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38         %score_univariate(score_var= &score3)
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39         %score_univariate(score_var= &score4);
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

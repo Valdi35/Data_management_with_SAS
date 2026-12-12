@@ -1,0 +1,13 @@
+                                                   The Jenner System             14:58 Saturday, December 12, 2026     1
+
+                                                                      average_
+                        Obs    name     score1    score2    score3      score     grade    pass
+
+                         1     Anna        95       88        92       91.6667      A      pass
+                         2     Ben          .       72        65       68.5000      D      pass
+                         3     Chloe       81        .        79       80.0000      B      pass
+                         4     Dev         55       48        62       55.0000      F      fail
+                         5     Eli         70       68         .       69.0000      D      pass
+                         6     Fay        100       97        99       98.6667      A      pass
+                         7     Gus         40       35        50       41.6667      F      fail
+

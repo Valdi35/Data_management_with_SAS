@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_salary_do_loops",
+  "source_file": "Program.sas",
+  "source_blob_sha": "48bcef0f96270138abce98710cb384dd1d6be062",
+  "source_commit": "d3dd6155a9c31235671f96a3aa64d0a0dda3c3a5",
+  "notes": "Compound-interest DO loops (DO n TIMES and DO UNTIL) copied from Program.sas; PROC PRINT added to show the result"
+}
