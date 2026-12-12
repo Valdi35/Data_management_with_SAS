@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_sql_joins",
+  "source_file": "Program.sas",
+  "source_blob_sha": "48bcef0f96270138abce98710cb384dd1d6be062",
+  "source_commit": "d3dd6155a9c31235671f96a3aa64d0a0dda3c3a5",
+  "notes": "inner/right/full PROC SQL joins from Program.sas on small inline tables replacing the xlsx imports; PROC PRINT added after each join"
+}

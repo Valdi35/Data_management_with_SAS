@@ -1,0 +1,22 @@
+{
+  "_captured_at": "2026-12-12T14:58:15.849267Z",
+  "_captured_run_id": "r_64bdd40484834d4ea2a8421839921df3",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: The data set WORK.WEIGHTLOSS has 6 observations and 6 variables.",
+    "NOTE: DATA statement used (Total process time):",
+    "NOTE: There were 6 observations read from the data set WORK.WEIGHTLOSS."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "The array VAR has the same name as a function. Parenthesized references to VAR are array references, not function references, for the rest of the DATA step."
+    ]
+  }
+}

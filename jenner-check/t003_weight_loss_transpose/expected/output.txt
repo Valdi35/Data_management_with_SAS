@@ -1,0 +1,23 @@
+                                      Weight loss: multiple records per patient id                                     1
+                                                                                 14:58 Saturday, December 12, 2026
+
+                                                           walk_    weight_     all_
+                                   Obs    pid    gender    steps     type      weight
+
+                                     1     1       F        4200    weight0      180
+                                     2     1       F        4200    weight1      176
+                                     3     2       M       11000    weight0      210
+                                     4     2       M       11000    weight1      204
+                                     5     2       M       11000    weight2      198
+                                     6     3       F        7500    weight0      165
+                                     7     3       F        7500    weight2      158
+                                     8     4       M        3000    weight0      190
+                                     9     4       M        3000    weight1      189
+                                    10     4       M        3000    weight2      188
+                                    11     5       F       12000    weight0      150
+                                    12     5       F       12000    weight1      146
+                                    13     5       F       12000    weight2      141
+                                    14     6       M        8000    weight0      220
+                                    15     6       M        8000    weight1      215
+                                    16     6       M        8000    weight2      210
+

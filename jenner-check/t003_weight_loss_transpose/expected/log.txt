@@ -1,0 +1,73 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample rows standing in for Weight_loss.xlsx */
+5          data weightLoss;
+6          	input pid gender $ walk_steps weight0 weight1 weight2;
+7          	datalines;
+14         ;
+15         run;
+
+NOTE: The data set WORK.WEIGHTLOSS has 6 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17         /* Change value 9999 to missing */
+18         data weightLoss0 (drop=i);
+19         	set weightLoss;
+20         	array var{*} weight0 weight1 weight2;
+21         	do i = 1 to dim(var);
+22         		if var{i} = 9999 then var{i}=.;
+23         	end;
+24         run;
+WARNING: The array VAR has the same name as a function. Parenthesized references to VAR are array references, not function references, for the rest of the DATA step.
+
+NOTE: There were 6 observations read from the data set WORK.WEIGHTLOSS.
+NOTE: The data set WORK.WEIGHTLOSS0 has 6 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+25
+26         /*Transform data from one record per PID to multiple
+27         record per PID using transpose */
+28         proc sort data=weightLoss0 out=weightLoss0;
+29         by pid;
+30         run;
+NOTE: There were 6 observations read from the data set WORK.WEIGHTLOSS0.
+NOTE: The data set WORK.WEIGHTLOSS0 has 6 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31
+32         proc transpose data=weightLoss0
+33         	out=weightLoss1 (rename = (col1 = all_weight _name_=weight_type)
+34         								drop = _label_
+35         								where = (all_weight ne .));
+36         	by pid gender walk_steps;
+37         	var weight0 - weight2;
+38         run;
+NOTE: The data set WORK.WEIGHTLOSS1 has 16 observations and 5 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39
+40         proc print data = weightLoss1;
+41         title 'Weight loss: multiple records per patient id';
+42         run;
+
+NOTE: There were 16 observations read from the data set WORK.WEIGHTLOSS1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

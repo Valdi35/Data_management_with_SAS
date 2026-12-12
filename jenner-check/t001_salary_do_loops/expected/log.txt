@@ -1,0 +1,64 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* ------------ */
+5          /* Do Loops */
+6          /* ------------ */
+7
+8          data salaryincrease1 (drop= counter);
+9          	interest = 0.03;
+10         	salary = 60000;
+11         	do counter = 1 to 5;
+12         		salary + salary * interest;
+13         		year + 1;
+14         		output;
+15         	end;
+16         	format salary dollar10.2;
+17         run;
+
+NOTE: The data set WORK.SALARYINCREASE1 has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         proc print data=salaryincrease1;
+20         run;
+
+NOTE: There were 5 observations read from the data set WORK.SALARYINCREASE1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         data salaryincrease2 (drop=counter);
+23         	interest = 0.03;
+24         	salary = 60000;
+25         	do until(salary gt 100000);
+26         		salary + salary * interest;
+27         		year + 1;
+28         		output;
+29         	end;
+30         	format salary dollar10.2;
+31         run;
+WARNING: The variable counter in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: The data set WORK.SALARYINCREASE2 has 18 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32
+33         proc print data=salaryincrease2;
+34         run;
+
+NOTE: There were 18 observations read from the data set WORK.SALARYINCREASE2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
